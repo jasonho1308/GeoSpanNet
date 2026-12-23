@@ -31,3 +31,4 @@
 *.pt
 *.safetensors
 !/weights/M4_text2geo_seed42/best_model.pt
+!/docs/assets/architecture.png

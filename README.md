@@ -1,6 +1,10 @@
 # GeoSpanNet
 
-Find the part of a video that best fits a text prompt and optional reference photos. This repository combines the local demo, feature extraction, neural training, GeoRef proposal ranking, evaluation and tests.
+Find the part of a video that best fits a text prompt and optional reference photos. This repository combines the local web demo (`src/geospannet/demo.py`), feature extraction, neural training, GeoRef proposal ranking, evaluation, and tests.
+
+**Paper:** [GeoSpanNet: Temporal Grounding of Place Names in Video Using Reference Images (PDF)](docs/GeoSpanNet_Paper.pdf)
+
+![GeoSpanNet architecture: GeoSpan neural temporal grounder and GeoRef photo-based clip ranker](docs/assets/architecture.png)
 
 ## Run the demo
 
