@@ -21,3 +21,7 @@ GeoRef and the matched baseline rank candidate intervals **even when the target 
 ## Research workflow
 
 See [Training and evaluation](docs/TRAINING.md) and [Weights and limitations](weights/README.md). Run `pixi run test` for offline unit tests and a small training smoke test after setup. Run `pixi run python scripts/check_demo_upload.py --help` for a live check against a running server.
+
+---
+
+This project is created for ELEC4542 Project Submission at the University of Hong Kong.
