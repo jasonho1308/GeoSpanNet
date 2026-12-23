@@ -1,0 +1,4 @@
+* text=auto
+*.pt binary
+*.sh text eol=lf
+*.bat text eol=crlf

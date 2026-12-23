@@ -1,0 +1,9 @@
+{
+  "mode": "M4_text2geo",
+  "seed": 42,
+  "tuned_threshold": 0.35,
+  "tuned_presence_threshold": 0.557,
+  "text2geo_hidden_dim": 256,
+  "text2geo_blocks": 2,
+  "variant": "M4_text2geo_pre"
+}

@@ -1,0 +1,65 @@
+# Portable path profiles for GeoSpanNet.
+# Resolution precedence (highest -> lowest):
+#   1. Explicit CLI flags (--manifest, --feature-dir, --out-dir, --config, ...)
+#   2. Environment variables (GEOSPANNET_ROOT, GEOSPANNET_STORAGE_DIR,
+#      GEOSPANNET_DATA_DIR, GEOSPANNET_MANIFEST, GEOSPANNET_GEOCODE_CACHE,
+#      GEOSPANNET_VIDEO_DIR, GEOSPANNET_FEATURE_DIR, GEOSPANNET_RUN_DIR,
+#      GEOSPANNET_LOG_DIR, GEOSPANNET_CONFIG)
+#   3. Selected profile in this file (--profile or GEOSPANNET_PROFILE)
+#   4. Relative defaults under project root
+#
+# Template variables ${PROJECT_ROOT}, ${STORAGE_DIR}, ${DATA_DIR} expand in order,
+# so overriding GEOSPANNET_STORAGE_DIR automatically relocates data/features/runs/logs.
+default_profile: local
+
+profiles:
+  local:
+    storage_dir: "${PROJECT_ROOT}"
+    data_dir: "${STORAGE_DIR}/data"
+    manifest: "${DATA_DIR}/hf_geocoded.json"
+    geocode_cache: "${DATA_DIR}/geocode_cache.json"
+    video_dir: ""
+    feature_dir: "${DATA_DIR}/features_full"
+    cache_dir: "${STORAGE_DIR}/cache"
+    run_dir: "${STORAGE_DIR}/runs/full_v1"
+    log_dir: "${STORAGE_DIR}/runs/logs"
+    config: "${PROJECT_ROOT}/configs/default.yaml"
+
+  colab:
+    # Persistent Google Drive workspace (override with GEOSPANNET_STORAGE_DIR if desired)
+    storage_dir: "/content/drive/MyDrive/GeoSpanNet"
+    data_dir: "${STORAGE_DIR}/data"
+    manifest: "${DATA_DIR}/hf_geocoded.json"
+    geocode_cache: "${DATA_DIR}/geocode_cache.json"
+    video_dir: ""
+    feature_dir: "${DATA_DIR}/features_full"
+    cache_dir: "${STORAGE_DIR}/cache"
+    run_dir: "${STORAGE_DIR}/runs/full_v1"
+    log_dir: "${STORAGE_DIR}/runs/logs"
+    config: "${PROJECT_ROOT}/configs/default.yaml"
+
+  runpod:
+    # Persistent RunPod volume mount
+    storage_dir: "/workspace/GeoSpanNet"
+    data_dir: "${STORAGE_DIR}/data"
+    manifest: "${DATA_DIR}/hf_geocoded.json"
+    geocode_cache: "${DATA_DIR}/geocode_cache.json"
+    video_dir: ""
+    feature_dir: "${DATA_DIR}/features_full"
+    cache_dir: "${STORAGE_DIR}/cache"
+    run_dir: "${STORAGE_DIR}/runs/full_v1"
+    log_dir: "${STORAGE_DIR}/runs/logs"
+    config: "${PROJECT_ROOT}/configs/default.yaml"
+
+  server:
+    # Generic Linux / SLURM GPU server: set GEOSPANNET_STORAGE_DIR=/path/to/storage
+    storage_dir: "${PROJECT_ROOT}"
+    data_dir: "${STORAGE_DIR}/data"
+    manifest: "${DATA_DIR}/hf_geocoded.json"
+    geocode_cache: "${DATA_DIR}/geocode_cache.json"
+    video_dir: ""
+    feature_dir: "${DATA_DIR}/features_full"
+    cache_dir: "${STORAGE_DIR}/cache"
+    run_dir: "${STORAGE_DIR}/runs/full_v1"
+    log_dir: "${STORAGE_DIR}/runs/logs"
+    config: "${PROJECT_ROOT}/configs/default.yaml"
